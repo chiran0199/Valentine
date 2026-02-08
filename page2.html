@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        h1 {
+            font-size: 4rem;
+            color: #d81b60;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+            z-index: 1;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .buttons {
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+            z-index: 1;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        #yes {
+            background: linear-gradient(45deg, #4caf50, #66bb6a);
+            color: white;
+        }
+        #yes:hover {
+            background: linear-gradient(45deg, #388e3c, #4caf50);
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+        #nope {
+            background: linear-gradient(45deg, #f44336, #ef5350);
+            color: white;
+            position: relative;
+        }
+        #nope:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff1744;
+            animation: fall 3s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Will You Be My Valentine?</h1>
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="nope">Nope</button>
+    </div>
+
+    <script>
+        const yesButton = document.getElementById('yes');
+        const nopeButton = document.getElementById('nope');
+
+        // Confetti on Yes click
+        yesButton.addEventListener('click', () => {
+            // Create confetti pieces
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`; // Random colors
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+            // Navigate after a short delay for animation
+            setTimeout(() => window.location.href = 'page3.html', 1000);
+        });
+
+        // Nope button jumps on hover
+        nopeButton.addEventListener('mouseenter', () => {
+            const maxX = window.innerWidth - nopeButton.offsetWidth;
+            const maxY = window.innerHeight - nopeButton.offsetHeight;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            nopeButton.style.position = 'absolute';
+            nopeButton.style.left = randomX + 'px';
+            nopeButton.style.top = randomY + 'px';
+        });
+
+        // Prevent clicking Nope
+        nopeButton.addEventListener('click', (e) => {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
